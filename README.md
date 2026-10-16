@@ -16,3 +16,16 @@ A better alternative to SRM-Elab. Efficient, Fast, Zippy as hecc
 
 > We made Better-Lab as we got frustrated to their buggy interface with RAM-hogging code editor (SRM uses Cloud9 Web IDE by AWS which is considered the worst web ide possible). So we decided to build with the knowledge we had.
 
+## Development
+
+Linting and formatting are handled by `oxlint` and `oxfmt`:
+
+```bash
+bun install          # install dependencies
+bun run lint         # oxlint
+bun run lint:fix     # oxlint --fix
+bun run format       # oxfmt
+bun run format:check # oxfmt --check
+bun run build        # production build
+```
+

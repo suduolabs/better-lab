@@ -1,7 +1,7 @@
 import styles from '@/styles/Question.module.css';
 
-import { CompilerResponse, Languages, QuestionData } from '@/types';
-import { MouseEventHandler, ReactNode, useEffect } from 'react';
+import { CompilerResponse, QuestionData } from '@/types';
+import { MouseEventHandler, ReactNode } from 'react';
 import { FaPlay, FaSquareCheck } from 'react-icons/fa6';
 export default function CodeBlock({
   qData,
@@ -10,7 +10,7 @@ export default function CodeBlock({
   code,
   children,
   runner,
-  running
+  running,
 }: {
   qData: QuestionData | null;
   compileData: CompilerResponse | null;
@@ -28,17 +28,23 @@ export default function CodeBlock({
         compileData?.result.evalPercentage === '100.0'
           ? { borderColor: 'var(--green)' }
           : {}
-      }>
+      }
+    >
       <p>Code Editor</p>
       <div className={styles.buttonHolders}>
-        <button onClick={runner} disabled={!qData || running} className={styles.run}>
-          <FaPlay /> {running ? "Compiling" : "Run"}
+        <button
+          onClick={runner}
+          disabled={!qData || running}
+          className={styles.run}
+        >
+          <FaPlay /> {running ? 'Compiling' : 'Run'}
         </button>
         {run ? (
           <button
             onClick={run}
             disabled={code === '' || qData?.studentData.STATUS === 2}
-            className={styles.submit}>
+            className={styles.submit}
+          >
             <FaSquareCheck /> Submit
           </button>
         ) : (
@@ -46,7 +52,8 @@ export default function CodeBlock({
             onClick={() =>
               (document.getElementById('runner') as HTMLDialogElement).close()
             }
-            className={styles.closeRunner}>
+            className={styles.closeRunner}
+          >
             Close
           </button>
         )}
@@ -62,13 +69,15 @@ export default function CodeBlock({
           position: 'absolute',
           bottom: '4px',
           right: '4px',
-        }}>
+        }}
+      >
         Powered by{' '}
         <a
           href="https://execoder.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: '#a8aceb' }}>
+          style={{ color: '#a8aceb' }}
+        >
           Execoder
         </a>
       </p>
