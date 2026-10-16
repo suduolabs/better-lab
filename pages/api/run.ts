@@ -109,7 +109,7 @@ export default async function POST(req: NextRequest) {
 
   const runJSONData = JSON.stringify(runJSON);
 
-  const e = await fetch(
+  await fetch(
     `https://dld.${url}.edu.in/${server}/elabserver/ict/student/questionview/savelogs`,
     {
       method: 'POST',

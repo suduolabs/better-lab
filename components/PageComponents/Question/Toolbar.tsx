@@ -1,7 +1,7 @@
 import styles from '@/components/styles/Buttons.module.css';
 import { MouseEventHandler } from 'react';
 
-import { FaBackward, FaForward, FaGear, FaHouse } from 'react-icons/fa6';
+import { FaBackward, FaForward, FaHouse } from 'react-icons/fa6';
 import { TbProgressBolt } from 'react-icons/tb';
 
 export default function Toolbar({
@@ -18,7 +18,8 @@ export default function Toolbar({
   return (
     <div
       className="row d-flex justify-content-between mb-2"
-      style={{ position: 'sticky', bottom: '14px', zIndex: 3 }}>
+      style={{ position: 'sticky', bottom: '14px', zIndex: 3 }}
+    >
       <div className="d-flex g-6 justify-content-end" style={{ gap: 8 }}>
         <button
           className={styles.closebutton}
@@ -31,11 +32,14 @@ export default function Toolbar({
             fontSize: 18,
           }}
           onClick={onHome}
-          title="Home">
+          title="Home"
+        >
           <FaHouse />
         </button>
 
-        <div style={{padding: 1, background: 'var(--border)', borderRadius: 50}}></div>
+        <div
+          style={{ padding: 1, background: 'var(--border)', borderRadius: 50 }}
+        ></div>
 
         <button
           className={styles.closebutton}
@@ -47,7 +51,8 @@ export default function Toolbar({
             fontSize: 22,
           }}
           title="Previous Question"
-          onClick={() => num && changeQuestion(num - 1)}>
+          onClick={() => num && changeQuestion(num - 1)}
+        >
           <FaBackward />
         </button>
 
@@ -61,7 +66,8 @@ export default function Toolbar({
             fontSize: 22,
           }}
           onClick={handleProgress}
-          title="Progress (Select Question)">
+          title="Progress (Select Question)"
+        >
           <TbProgressBolt />
         </button>
 
@@ -75,7 +81,8 @@ export default function Toolbar({
             fontSize: 22,
           }}
           title="Next Question"
-          onClick={() => num && changeQuestion(num + 1)}>
+          onClick={() => num && changeQuestion(num + 1)}
+        >
           <FaForward />
         </button>
       </div>

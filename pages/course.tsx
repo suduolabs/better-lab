@@ -9,15 +9,15 @@ import { useEffect, useState } from 'react';
 const CourseElement = dynamic(
   () =>
     import('@/components/PageComponents/Courses/CourseElement').then(
-      (mod) => mod.default
+      (mod) => mod.default,
     ),
-  { ssr: false }
+  { ssr: false },
 );
 
 export default function Course() {
   const router = useRouter();
   const [regData, setRegData] = useState<RegisteredCourse | null>(null); // Registered Course
-  const [courseId, setCourseId] = useState('11|C'); // The course they currently working on
+  const [_courseId, setCourseId] = useState('11|C'); // The course they currently working on
   const [user, setUser] = useState('');
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function Course() {
                     onClick={() => {
                       localStorage.setItem(
                         'course',
-                        `${course.COURSE_ID}|${course.COURSE_NAME}`
+                        `${course.COURSE_ID}|${course.COURSE_NAME}`,
                       );
                       setCourseId(`${course.COURSE_ID}|${course.COURSE_NAME}`);
                       router.push('/question');
